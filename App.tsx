@@ -1,16 +1,20 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
+// 主 App 元件
 export default function App() {
   return (
-    <div style={{ minHeight: "100vh", background: "#111827", color: "white", padding: 24 }}>
-      <h1>✅ App 掛載成功</h1>
-      <p>如果你看得到這段文字，代表 React / Vite OK，接著再換回你的版面即可。</p>
+    <div className="min-h-screen bg-white text-gray-800">
+      <Navbar />
+      <Hero />
+      <FeatureStrips />
+      <Footer />
+      {/* 登入區塊佔位 */}
+      <section id="login" className="py-24" />
     </div>
   );
 }
 
-
-// NAVBAR — 功能欄在最上方 + 下拉
+// ---------- Navbar ----------
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -20,18 +24,37 @@ function Navbar() {
     { label: string; items: { label: string; href: string }[] }
   > = {
     analyze: {
-      label: "健檢功能",
+      label: "履歷健檢",
       items: [
-        { label: "貼上履歷文字", href: "#paste" },
-        { label: "貼上職缺 JD", href: "#jd" },
-        { label: "產出建議/分數", href: "#result" },
+        { label: "課程紀錄與經歷資料", href: "#paste" },
+        { label: "個人特質測驗", href: "#jd" },
+        { label: "優勢帶補足項分析", href: "#result" },
+        { label: "履歷健康指數計算", href: "#acount" },
+        { label: "現況總結與摘要", href: "#summary" },
+        { label: "行動建議產生器", href: "#advise" },
+        { label: "個人特質分析整合", href: "#personal" },
+      ],
+    },
+  gradeReco: {
+      label: "分年級推薦",
+      items: [
+        { label: "大一建議", href: "#year1" },
+        { label: "大二建議", href: "#year2" },
+        { label: "大三建議", href: "#year3" },
+        { label: "大四建議", href: "#year4" },
+        { label: "延畢生建議", href: "#year5" },
       ],
     },
     majors: {
-      label: "校系客製",
+      label: "個人品牌塑造",
       items: [
-        { label: "資訊學院規則", href: "#it" },
-        { label: "企管系規則", href: "#biz" },
+        { label: "品牌測驗（Gallup 天賦優勢）", href: "#brand" },
+        { label: "Top 5 天賦優勢結果", href: "#advantages" },
+        { label: "結果對應行動與展現", href: "#gallup" },
+        { label: "品牌定位與個人優勢", href: "#position" },
+        { label: "平台與展現方式推薦", href: "#platform" },
+        { label: "品牌行動卡：書籍/技能/活動", href: "#activities" },
+        { label: "My Brand Canvas 設計", href: "#introduction" },
       ],
     },
     resources: {
@@ -42,16 +65,32 @@ function Navbar() {
         { label: "常見問題", href: "#faq" },
       ],
     },
+    proposal: {
+      label: "建議書產出",
+      items: [
+        { label: "快速大綱", href: "#proposal-outline" },
+        { label: "完整建議書", href: "#proposal-full" },
+        { label: "下載 PDF", href: "#proposal-download" },
+      ],
+    },
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-gray-950/80 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-emerald-500 text-white">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* 左側 LOGO 區 */}
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-xl bg-white/10 ring-1 ring-white/20" />
+          {/* LOGO 圓圈（把 logo.jpg 放到 public/logo.jpg） */}
+          <div className="h-8 w-8 rounded-xl overflow-hidden ring-1 ring-white/30 bg-white">
+            <img
+              src="/logo.jpg"
+              alt="Logo"
+              className="h-full w-full object-contain"
+            />
+          </div>
+
           <div className="font-semibold tracking-tight">AI 履歷健檢</div>
-          <span className="hidden sm:inline text-xs text-gray-400">
+          <span className="hidden sm:inline text-xs tracking-tight">
             for 靜宜資院 × 企管系
           </span>
         </div>
@@ -65,10 +104,10 @@ function Navbar() {
               onMouseEnter={() => setOpenMenu(key)}
               onMouseLeave={() => setOpenMenu(null)}
             >
-              <button className="px-3 py-2 rounded-xl hover:bg-white/5 font-medium flex items-center gap-1">
+              <button className="px-3 py-2 rounded-xl hover:bg-white/10 font-medium flex items-center gap-1">
                 {group.label}
                 <svg
-                  className="h-4 w-4 opacity-70"
+                  className="h-4 w-4 opacity-80"
                   viewBox="0 0 20 20"
                   fill="currentColor"
                   aria-hidden
@@ -76,15 +115,16 @@ function Navbar() {
                   <path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" />
                 </svg>
               </button>
-              {/* 下拉面板 */}
+
+              {/* 下拉面板（綠系） */}
               {openMenu === key && (
-                <div className="absolute left-0 mt-2 w-52 rounded-2xl border border-white/10 bg-gray-900/95 shadow-2xl ring-1 ring-white/10">
+                <div className="absolute left-0 mt-2 w-56 rounded-2xl border border-gray-200 bg-gray-100 text-gray-800 shadow-2xl ring-1 ring-gray-200">
                   <ul className="py-2">
                     {group.items.map((it) => (
                       <li key={it.href}>
                         <a
                           href={it.href}
-                          className="block px-3 py-2 hover:bg-white/5"
+                          className="block px-3 py-2 hover:bg-gray-200"
                         >
                           {it.label}
                         </a>
@@ -95,9 +135,10 @@ function Navbar() {
               )}
             </div>
           ))}
+
           <a
             href="#login"
-            className="ml-2 px-3 py-2 rounded-xl bg-white text-gray-900 font-semibold hover:bg-white/90"
+            className="ml-2 px-3 py-2 rounded-xl bg-white text-green-700 font-semibold hover:bg-white/90"
           >
             進入登入
           </a>
@@ -105,7 +146,7 @@ function Navbar() {
 
         {/* 手機選單切換 */}
         <button
-          className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl hover:bg-white/5"
+          className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl hover:bg-white/10"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -121,15 +162,12 @@ function Navbar() {
         </button>
       </nav>
 
-      {/* 手機抽屜選單 */}
+      {/* 手機抽屜選單（綠系） */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/10 bg-gray-950/95">
+        <div className="md:hidden border-t border-white/20 bg-green-600/95 text-white">
           <div className="mx-auto max-w-7xl px-4 py-3 space-y-3">
             {Object.values(menus).map((group) => (
-              <details
-                key={group.label}
-                className="rounded-xl border border-white/10"
-              >
+              <details key={group.label} className="rounded-xl border border-white/20">
                 <summary className="cursor-pointer px-3 py-2 font-medium">
                   {group.label}
                 </summary>
@@ -138,7 +176,7 @@ function Navbar() {
                     <li key={it.href}>
                       <a
                         href={it.href}
-                        className="block px-3 py-2 text-sm hover:bg-white/5"
+                        className="block px-3 py-2 text-sm hover:bg-white/10"
                       >
                         {it.label}
                       </a>
@@ -149,7 +187,7 @@ function Navbar() {
             ))}
             <a
               href="#login"
-              className="block text-center px-3 py-2 rounded-xl bg-white text-gray-900 font-semibold"
+              className="block text-center px-3 py-2 rounded-xl bg-white text-green-700 font-semibold"
             >
               進入登入
             </a>
@@ -160,7 +198,7 @@ function Navbar() {
   );
 }
 
-// HERO — 顯眼標題 + 專業科技風
+// ---------- Hero ----------
 function Hero() {
   return (
     <section className="relative overflow-hidden">
@@ -170,42 +208,40 @@ function Hero() {
           <div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
               <span className="block">AI 履歷健檢</span>
-              <span className="mt-2 block text-transparent bg-clip-text bg-gradient-to-r from-white via-white/90 to-white/70">
-                專業．精準．對齊職缺
-              </span>
+              <span className="mt-2 block">專業．精準．對齊職缺</span>
             </h1>
-            <p className="mt-5 text-gray-300 text-base sm:text-lg max-w-xl">
+            <p className="mt-5 text-gray-700 text-base sm:text-lg max-w-xl">
               專為 <b>靜宜大學資訊學院</b> 與 <b>企管系</b> 設計的履歷優化工具：
               一鍵檢查 ATS 友善度、與 JD 的關聯性，以及可讀性，並提供可立即執行的修正建議。
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#login"
-                className="px-5 py-3 rounded-2xl bg-white text-gray-900 font-semibold hover:bg-white/90"
+                className="px-5 py-3 rounded-2xl bg-green-600 text-white font-semibold hover:bg-green-700"
               >
-                進入登入
+                進入測驗
               </a>
               <a
                 href="#features"
-                className="px-5 py-3 rounded-2xl border border-white/20 font-medium hover:bg-white/5"
+                className="px-5 py-3 rounded-2xl border border-gray-300 font-medium hover:bg-gray-50"
               >
-                了解功能
+                查看職缺
               </a>
             </div>
-            <div className="mt-4 text-xs text-gray-400">
-              MVP 版僅示意畫面，下一步將加入登入頁與分析流程。
+            <div className="mt-4 text-xs text-gray-600">
+              下一步將加入登入頁與分析流程。
             </div>
           </div>
 
-          {/* 右側卡片：玻璃霧面效果示意資料 */}
+          {/* 右側卡片（白底配色調整） */}
           <div className="flex lg:justify-end">
-            <div className="w-full lg:w-9/12 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-5 shadow-2xl ring-1 ring-white/10">
-              <div className="text-sm text-gray-300">預覽卡片</div>
+            <div className="w-full lg:w-9/12 rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl ring-1 ring-gray-200">
+              <div className="text-sm text-gray-600">預覽卡片</div>
               <div className="mt-2 grid grid-cols-2 gap-3 text-sm">
                 <GlassStat title="ATS Score" value="—" />
                 <GlassStat title="關鍵字命中" value="—" />
               </div>
-              <div className="mt-3 text-xs text-gray-400">
+              <div className="mt-3 text-xs text-gray-500">
                 登入後開始健檢，即可看到分數與建議。
               </div>
             </div>
@@ -216,16 +252,17 @@ function Hero() {
   );
 }
 
+// ---------- GlassStat ----------
 function GlassStat({ title, value }: { title: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 ring-1 ring-white/10">
-      <div className="text-gray-400 text-xs">{title}</div>
-      <div className="text-2xl font-extrabold">{value}</div>
+    <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 ring-1 ring-gray-200">
+      <div className="text-gray-500 text-xs">{title}</div>
+      <div className="text-2xl font-extrabold text-gray-900">{value}</div>
     </div>
   );
 }
 
-// 橫向特色條（之後可連到各區段）
+// ---------- FeatureStrips ----------
 function FeatureStrips() {
   const items = [
     { k: "paste", title: "貼上履歷文字", desc: "先以純文字快速開始，後續支援 PDF/Word" },
@@ -239,11 +276,11 @@ function FeatureStrips() {
           <a
             key={it.k}
             href={`#${it.k}`}
-            className="group rounded-2xl border border-white/10 bg-white/5 p-5 hover:bg-white/10 transition ring-1 ring-white/10"
+            className="group rounded-2xl border border-gray-200 bg-gray-50 p-5 hover:bg-gray-100 transition ring-1 ring-gray-200"
           >
-            <div className="text-xs text-gray-400">Feature {i + 1}</div>
-            <div className="mt-1 font-semibold">{it.title}</div>
-            <div className="mt-1 text-sm text-gray-300">{it.desc}</div>
+            <div className="text-xs text-gray-500">Feature {i + 1}</div>
+            <div className="mt-1 font-semibold text-gray-900">{it.title}</div>
+            <div className="mt-1 text-sm text-gray-700">{it.desc}</div>
           </a>
         ))}
       </div>
@@ -251,9 +288,10 @@ function FeatureStrips() {
   );
 }
 
+// ---------- Footer ----------
 function Footer() {
   return (
-    <footer className="border-t border-white/10 py-6 text-center text-xs text-gray-400">
+    <footer className="border-t border-gray-200 py-6 text-center text-xs text-gray-500">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         © {new Date().getFullYear()} AI 履歷健檢 · 主畫面 v1
       </div>
@@ -261,11 +299,10 @@ function Footer() {
   );
 }
 
-// 背景特效：柔和網格 + 角落光暈（資訊科技感）
+// ---------- BackgroundFX ----------
 function BackgroundFX() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      {/* 放大網格 */}
       <svg
         className="absolute inset-0 h-full w-full opacity-[0.08]"
         xmlns="http://www.w3.org/2000/svg"
@@ -277,10 +314,9 @@ function BackgroundFX() {
         </defs>
         <rect width="100%" height="100%" fill="url(#grid)" />
       </svg>
-
-      {/* 角落光暈 */}
-      <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-      <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
+      {/* 角落光暈（在白底下淡一點） */}
+      <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-green-500/10 blur-3xl" />
+      <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-green-500/10 blur-3xl" />
     </div>
   );
 }
